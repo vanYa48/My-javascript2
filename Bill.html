@@ -1,0 +1,100 @@
+<html>
+<head>
+<style>
+	body
+                   {
+	background-color:pink;
+	font-family:Elephant; 
+	text-align:center;
+	}
+	h1
+	{
+	color:navy;
+	font-size:32px;
+	text-align:center;
+	margin-top:60px;
+	}
+                   form
+	{
+	background-color:white;
+	width:400px;
+	margin:40px;
+	cellpadding:30px;
+	boder-radius:15px;
+                  }
+                  input[type=text]
+	{
+	cellpadding:12px;
+	margin:12px;         
+	border-radius:6px ;
+	font-size:15px;
+	}
+	input[type=button]
+	{
+	background-color:blue;
+	color:white;
+	cellpadding:12px;
+	border-radius:6px ;
+	font-size:15px;
+	}
+	input[type=Reset]
+	{
+	background-color:blue;
+	color:white;
+	cellpadding:12px;
+	border-radius:6px ;
+	font-size:15px;
+	}
+	
+</style>
+<script language="Javascript">
+function Bill()
+{
+	var units=parseInt(document.f1.t1.value);
+	var amount;
+	if(units>=0 && units<=150)
+	{
+		amount=units*0.40;
+	}
+	else if(units>=151 && units<=350)
+	{
+		amount=(units-150)*0.60+.40*150;
+	}
+	else if(units>=351 && units<=600)
+	{
+		amount=((units-350)*1.00)+(.60*200)+(.40*150);
+	}
+	else if(units>=601 && units<=720)
+	{
+		amount=((units-600)*1.50)+(1*250)+(.60*200)+(.40*150);
+	}
+	else if(units>720)
+	{
+		amount=((units-720)*2.00)+(1.50*120)+(1*250)+(.60*200)+(.40*150);
+	}
+	else
+	{
+	amount="invalid input";
+	}
+	document.f1.t2.value=amount;
+}
+</script>
+</head>
+<body>
+<form name=f1>
+	<h1>ELECTRICITY BILL</h1>
+	Enter units:
+	<input type=text name=t1>
+	<br><br>
+	Show amount:
+	<input type=text name=t2>
+	<br><br>
+	<input type=button value=CALCULATE onclick=Bill()>
+	<br><br>
+	<input type=Reset value=CLEAR>
+</form>
+</body>
+</html>
+             
+
+	
